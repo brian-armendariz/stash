@@ -1,0 +1,22 @@
+{
+  "extracted_at": "2026-11-06T03:29:32.498028+00:00",
+  "sources": [
+    {
+      "url": "https://tiles.openskimap.org/geojson/lifts.geojson",
+      "sha256": "18d9d80c62d3eb1d6819b88cf5da3411c99f056cfb3257370afee985c7853992"
+    },
+    {
+      "url": "https://tiles.openskimap.org/geojson/runs.geojson",
+      "sha256": "621c03fa738aac23e170cb3c382df078f95b4de843d9d943b28b2c8650213c07"
+    }
+  ],
+  "filter": "skiAreas[].properties.name == Mammoth Mountain; lifecycle status operating; downhill runs and lifts; line geometries only",
+  "counts": {
+    "trail": 153,
+    "lift": 28
+  },
+  "license": "ODbL-1.0",
+  "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "Data from OpenSkiData / OpenSkiMap.org, \u00a9 OpenStreetMap contributors (ODbL), Skimap.org, Who's On First, \u00a9 Mapterhorn",
+  "limitations": "Not live opening status. Segments are not named-trail counts. Source IDs retained; no completeness or survey accuracy guarantee."
+}
