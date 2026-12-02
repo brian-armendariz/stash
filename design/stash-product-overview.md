@@ -3,196 +3,418 @@
 **Status:** Draft  
 **Initial release:** MVP  
 **Initial mountain:** Mammoth Mountain  
-**Last updated:** August 11, 2026
+**Last updated:** October 24, 2026
 
-## Product summary
+## Product Summary
 
-Stash is a mobile app for snowboarders and skiers to discover and contribute interesting locations on mountain maps.
+Stash is a cross-platform mobile community app for snowboarders and skiers to discover, save, and share interesting locations on mountain maps, organize with groups of riders, and find each other on the mountain.
 
-A **stash** is a saved point on a mountain. It might represent a powder area, tree run, cliff, jump, viewpoint, meetup location, or another place worth knowing about.
+A **stash** is a persistent location on a mountain worth knowing, remembering, or sharing. It might represent a powder area, tree run, cliff, jump, viewpoint, landmark, or another interesting place.
 
-The MVP is a community map of **public stashes at Mammoth Mountain**. It is not intended to be a navigation or mountain-safety application.
+A **group** is a persistent collection of riders who want to share locations and organize with each other.
 
-## Product promise
+A **meetup** is a temporary location and time where riders intend to regroup. Meetups may be shared between individual riders or associated with a group, without requiring every group member to participate.
 
-Help riders explore interesting places at Mammoth and share useful public locations with the community.
+The initial MVP focuses on the public Stash experience at **Mammoth Mountain**, while establishing a foundation for Groups and Meetups shortly afterward.
 
-## Primary users
+Stash is not intended to provide navigation, terrain assessment, mountain-safety guidance, or official resort operating information.
 
-- Riders exploring Mammoth who want to discover interesting places
-- Riders familiar with Mammoth who want to contribute public locations
-- Stash creators who need to correct or remove their submissions
+---
 
-## Core product loop
+## Product Promise
 
-**Discover → inspect → contribute → manage**
+Help riders discover and share places worth riding, organize with their crew, and find each other on the mountain.
 
-1. Discover public locations on the Mammoth map.
-2. Inspect a stash to understand what it is.
-3. Contribute a new public stash.
-4. Manage stashes previously contributed.
+---
 
-## Product principles
+## Primary Users
 
-### Show value before requiring an account
+- Riders exploring Mammoth who want to discover interesting places.
+- Riders familiar with Mammoth who want to contribute useful locations to the community.
+- Riders who want to save locations they want to remember.
+- Groups of friends who regularly ski or snowboard together.
+- Riders who want to find friends and regroup while on the mountain.
+- Stash creators who need to update or remove their contributions.
 
-Anyone can browse Mammoth and view public stashes. Authentication is introduced when an account is necessary for an action such as publishing or managing content.
+Stash will initially be tested with a small group of friends using both iPhone and Android devices, but the product is intended to be publicly accessible and shareable from the beginning.
 
-### Keep contribution lightweight
+Early users should be able to invite or share Stash with additional riders as the community grows.
 
-Creating a stash should require only enough information for the location to be understandable: a map position, name, and type. A description is optional.
+---
 
-### Age restriction
+## Core Product Concepts
 
-- Contributors must be 18 years or older to create, edit, or delete stashes. Require an age confirmation during account creation and consider lightweight verification where appropriate to comply with applicable laws and platform policies.
+### Stashes
 
-### Be honest about what Stash knows
+A Stash represents persistent geographic knowledge.
 
-Stashes are community-submitted locations. Stash does not guarantee access, accuracy, safety, current conditions, or terrain difficulty.
+Examples include:
 
-### Begin narrow and useful
+- Powder areas
+- Tree runs
+- Jumps
+- Cliffs
+- Viewpoints
+- Landmarks
+- Interesting terrain
+- Other places worth remembering or sharing
 
-The MVP supports one mountain and one visibility level. Seeded public content will prevent the initial experience from being an empty map.
+Long term, Stashes should support multiple visibility levels:
 
-### Anticipate future visibility without exposing unfinished features
+- **Public** — visible to the Stash community
+- **Private** — visible only to the creator
+- **Group** — visible only to members of a selected group
 
-Private and group stashes are part of the long-term concept, but the MVP presents public publishing directly rather than showing disabled or nonfunctional visibility choices.
+The MVP begins with **Public Stashes**.
 
-## MVP scope
+### Groups
 
-### Included
+Groups represent persistent collections of riders.
+
+Groups should eventually allow riders to:
+
+- Create a group
+- Invite or add riders
+- Join groups
+- View group members
+- Share Group Stashes
+- Organize riding days
+- Share Meetups
+- Find participating group members while riding
+
+Groups are a core product concept and should be introduced early after the initial Public Stash experience is functional.
+
+### Meetups
+
+Meetups represent temporary social intent rather than persistent geographic knowledge.
+
+A Meetup should eventually contain concepts such as:
+
+- Location
+- Creator
+- Time
+- Participants
+- Optional Group association
+- Expiration
+
+A Meetup may be created:
+
+- Between individual riders
+- For selected friends
+- Within a Group
+
+Creating a Meetup inside a Group does not imply that every Group member is participating.
+
+Meetups should remain separate from the Stash model.
+
+---
+
+## Core Product Loops
+
+### Discover → Locate → Inspect → Contribute
+
+1. Open the mountain map.
+2. See your current location.
+3. Discover public Stashes.
+4. Tap a Stash to understand what it represents.
+5. Create a new Stash.
+6. Publish it for other riders to discover.
+7. Manage Stashes previously contributed.
+
+This is the primary MVP loop.
+
+### Create Group → Invite Riders → Share → Ride Together
+
+1. Create or join a Group.
+2. Invite riders.
+3. Share Group-specific Stashes and information.
+4. Use the Group while riding together.
+
+Groups are an early post-MVP priority and one of the primary long-term product loops.
+
+### Create Meetup → Share → Locate → Regroup
+
+1. Create a temporary Meetup.
+2. Choose a location and time.
+3. Share it with relevant riders or a Group.
+4. Riders understand the Meetup location relative to themselves.
+5. Participating riders regroup and continue riding.
+
+Meetups are an early product direction but are not required for the initial Public Stash MVP.
+
+---
+
+## Product Principles
+
+### Build for the Mountain
+
+Stash should be designed around how riders actually use phones while skiing and snowboarding.
+
+Interactions should account for:
+
+- Limited attention
+- Outdoor conditions
+- Gloves
+- Short interaction windows
+- Inconsistent cellular service
+
+The map should remain the center of the experience.
+
+### Show Value Before Requiring an Account
+
+Anyone should be able to browse Mammoth and view Public Stashes without creating an account.
+
+Authentication should be introduced when identity is required, such as:
+
+- Publishing a Stash
+- Managing a Stash
+- Creating or joining Groups
+- Participating in social functionality
+
+### Location Is Core to the Experience
+
+Stash is a mobile product because physical location on the mountain matters.
+
+When permission is granted, Stash should display the rider's GPS position relative to:
+
+- Mountain terrain
+- Trails
+- Lifts
+- Stashes
+
+Location functionality should remain intentionally limited during the MVP.
+
+Stash does not initially provide turn-by-turn navigation or route guidance.
+
+### Keep Contribution Lightweight
+
+Creating a Stash should require only enough information for another rider to understand it.
+
+The initial Stash model should prioritize:
+
+- Location
+- Name
+- Type
+- Optional description
+
+Additional content should be introduced when actual usage demonstrates a need.
+
+### Be Honest About What Stash Knows
+
+Stashes are community-submitted locations.
+
+Stash does not guarantee:
+
+- Access
+- Accuracy
+- Safety
+- Current conditions
+- Terrain difficulty
+- Resort operating status
+
+Community information should not be presented as official resort guidance.
+
+### Begin Narrow and Useful
+
+The first release supports one mountain:
+
+**Mammoth Mountain**
+
+The product should prove that its core map and community experience is useful before expanding to additional mountains.
+
+### Build Toward Unreliable Connectivity
+
+Cellular service can be unreliable on the mountain.
+
+Full offline functionality is not required for the initial MVP.
+
+However, architectural decisions should avoid making future offline functionality unnecessarily difficult.
+
+Future offline capabilities may include:
+
+- Cached mountain maps
+- Cached Stashes
+- Downloadable mountain data
+- GPS positioning without connectivity
+- Offline Stash creation
+- Synchronization when connectivity returns
+
+### Anticipate Visibility Without Exposing Unfinished Features
+
+The long-term Stash model should support:
+
+- Public Stashes
+- Private Stashes
+- Group Stashes
+
+The initial MVP should expose only Public publishing rather than showing disabled visibility options.
+
+---
+
+# MVP Scope
+
+## Included
+
+### Platform
+
+- Cross-platform mobile application
+- iOS support
+- Android support
+
+### Mountain Map
 
 - Mammoth Mountain map
-- Public browsing without an account
-- Seeded public Mammoth stashes
-- Community-created public stashes
+- Useful Mammoth trail and lift representation
 - Map pan and zoom
-- Tap a marker to preview and view a stash
-- Account creation, login, and logout
-- Manual map-based pin placement
-- Required stash name and type
-- Optional stash description
-- Public publishing
+- Device location permission
+- Current rider GPS position
+- My Location control
+
+### Public Stashes
+
+- Browse Public Stashes without an account
+- Seeded Public Mammoth Stashes
+- Community-created Public Stashes
+- Display Stashes at geographic coordinates
+- Tap a Stash marker
+- View basic Stash information
+
+### Stash Creation
+
+- Account creation and authentication when contributing
+- Create a Public Stash
+- Select a location on the map
+- Required Stash name
+- Required Stash type
+- Optional short description
+- Publish the Stash
+- Display the newly published Stash on the map
+
+### Basic Ownership
+
+- Associate a Stash with its creator
+- View Stashes created by the current user
+- Edit basic Stash information
+- Delete a Stash with confirmation
+
+### Community Basics
+
 - Lightweight creator display name
-- A list of the current user's stashes
-- Editing a stash's name, type, and description
-- Deleting a stash with confirmation
-- A basic Report Stash experience and operational review process
+- Basic Report Stash experience
+- Simple operational review/removal process
 - Loading, empty, error, and success states for primary flows
 
-### Explicitly deferred
+---
 
-- Device location services
-- Live rider position and a My Location control
-- Nearby-stash suggestions
-- Navigation or directions
-- Difficulty ratings
-- Photos and video
-- Moving a pin after publication
-- Private stashes
-- Riding groups and group-only stashes
-- Bookmarks or saved stashes
+## Explicitly Deferred From Initial MVP
+
+- Private Stashes
+- Group Stashes
+- Group creation
+- Group membership
+- Group invitations
+- Live friend location sharing
+- Meetups
+- Background location tracking
+- Navigation and directions
+- Nearby-Stash recommendations
+- Full offline maps
+- Offline Stash creation
+- Offline synchronization
 - Additional mountains
-- Offline maps or stash access
-- Offline stash creation and synchronization
-- Comments, ratings, likes, and social feeds
-- Rich profiles and friend discovery
-- Route recording or drawn geographic areas
-- Weather, snow reports, and lift or trail status
-- Advanced search, filtering, and recommendations
-- Dangerous/sketchy label and hazard flagging
+- Photos and video
+- Difficulty ratings
+- Moving a published pin
+- Bookmarks and favorites
+- Comments
+- Ratings and likes
+- Social feeds
+- Rich user profiles
+- Public friend discovery
+- Route recording
+- Ride statistics
+- Weather and snow reports
+- Live lift and trail status
+- Advanced search
+- Advanced filtering
+- Recommendations
+- Hazard ratings
+- Dangerous/Sketchy labels
+- Sophisticated moderation tooling
 
-## Confirmed product decisions
+---
 
-| Decision | MVP direction |
+## Confirmed MVP Product Decisions
+
+| Decision | MVP Direction |
 | --- | --- |
-| Browse without an account | Yes |
-| Authentication required | Contribution and management actions; exact reporting rule remains open |
-| Supported mountain | Mammoth Mountain only |
-| Visibility | Public only |
+| Product type | Public mobile community platform |
+| Platform | Cross-platform mobile |
+| iOS | Yes |
+| Android | Yes |
+| Initial mountain | Mammoth Mountain |
+| Primary experience | Mountain map |
+| Browse without account | Yes |
+| Device GPS | Yes |
+| My Location | Yes |
+| Public Stashes | Yes |
+| Stash visibility | Public only |
+| Authentication | Required for contribution and management |
 | Stash name | Required |
 | Stash type | Required |
 | Stash description | Optional |
-| Creator identity | Lightweight display name; no full profile system |
-| Move a published pin | Deferred |
-| Difficulty | Deferred |
+| Creator identity | Lightweight display name |
+| Seeded content | Yes |
+| Edit own Stash | Yes |
+| Delete own Stash | Yes |
+| Reporting | Basic flow |
 | Photos | Deferred |
-| Device location services | Deferred |
-| Reporting | Design a basic flow and simple operational process |
-| Launch content | Seed researched public Mammoth hot spots |
+| Difficulty | Deferred |
+| Groups | Early post-MVP |
+| Group Stashes | Early post-MVP |
+| Meetups | Early post-MVP |
+| Live friend location | Early post-MVP |
+| Offline maps | Early post-MVP |
+| Additional mountains | Deferred |
 
-## Seeded launch content
+---
 
-The initial map will be populated with researched, publicly known Mammoth locations. Candidate categories include recognizable viewpoints, terrain-park areas, well-known bowls or tree areas, meetup points, and useful landmarks.
+## Initial Stash Types
 
-Seeded content should:
+The initial type system should remain small.
 
-- Be based on information appropriate for public sharing
-- Avoid exposing genuinely secret or locally sensitive locations
-- Be clearly owned and maintainable by Stash administrators
-- Follow the same user-facing detail format as community submissions
-- Be presented as informational content rather than official Mammoth guidance
+Candidate types include:
 
-The public attribution and exact administrative ownership model remain open decisions.
+- Powder
+- Trees
+- Jump
+- Cliff
+- Viewpoint
+- Landmark
+- Other
 
-## Safety and trust
+A Meetup should **not** be modeled as a Stash type.
 
-Recommended product language:
+Stashes represent persistent geographic knowledge.
 
-> Stashes are community-submitted locations, not guarantees of access, safety, conditions, or terrain difficulty.
+Meetups represent temporary social intent involving riders, location, and time.
 
-This message should be introduced without overwhelming the experience. Candidate placements include first-use onboarding, the publishing flow, stash details, and an About or Safety screen.
+---
 
-Public user-generated locations need a path for reporting inaccurate, unsafe, duplicate, or inappropriate content. The MVP may use a manual review process, but ownership and resolution rules must be defined before launch.
+# Mapping Strategy
 
-### Security and sensitive locations
+Mapping is the largest early technical uncertainty and should be validated before significant application infrastructure is built.
 
-If specific areas are private, sensitive, or raise safety/privacy concerns, Stash will adopt conservative defaults and security controls: restrict visibility for flagged locations, require admin approval for publishing or removing sensitive points, support rapid reporting and takedown, consider geofence-based blurring or coarse location display, log access for abuse investigations, rate-limit submissions, and require stronger verification for elevated actions. Enforce data minimization and clear disclosure of how location data is used.
+The Stash map needs to combine several concepts:
 
-## MVP success experience
+**Mountain geographic data + trails/lifts + GPS + Stashes**
 
-The MVP is product-complete when a new user can:
+The initial mapping approach must demonstrate that Stash can:
 
-1. Open the app and understand its purpose.
-2. Explore a populated Mammoth map without registering.
-3. Tap a marker and understand the associated stash.
-4. Create an account when they choose to contribute.
-5. Manually place and publish a public stash with minimal required information.
-6. Return later to edit its information or delete it.
-7. Report problematic public content through a clear, lightweight experience.
-
-## Product risks
-
-### Content quality
-
-Incorrect or low-value locations could reduce trust. Seeding quality content and defining a basic reporting process are launch requirements.
-
-### Safety expectations
-
-Map presentation may make community information feel authoritative. Copy and interaction design must avoid presenting Stash as navigation, terrain assessment, or a guarantee of safety.
-
-### Creation accuracy
-
-Without device location, creators must place pins manually. The placement interaction must make precise selection understandable on a phone.
-
-### Early density
-
-One mountain keeps the scope manageable, but a sparse map may still feel unfinished. The seed-content plan should define enough variety and coverage to make exploration useful.
-
-## Future product direction
-
-Future versions may introduce private personal stashes, riding groups, group-only stashes, saved stashes, additional mountains, offline access, sharing, richer content, and device location. These ideas should inform extensibility but must not add visible complexity to the MVP.
-
-Dangerous/Sketchy Label (future): Consider a lightweight hazard flagging system where contributors or viewers can mark a stash as "Dangerous" or "Sketchy." Label behaviors to consider:
-
-- User-facing: show a prominent visual label and short hover/preview note explaining why it was flagged (e.g., avalanche terrain, private property, hazardous drop). Allow viewers to filter out flagged stashes.
-- Moderation: require a simple report reason when flagging, aggregate flags to prompt admin review, and allow admins to add or remove hazard labels after verification.
-- Safety-first display: for high-risk flags, display coarse location (blurred or offset) and require additional confirmation before revealing precise coordinates.
-- Trust signals: show flag counts and whether a label is community-flagged, moderator-confirmed, or admin-applied.
-
-This feature is explicitly deferred for the MVP but should be considered early in roadmap planning because it affects safety, moderation workload, and legal exposure.
-
-## Related documents
-
-- [Primary User Flows](./stash-user-flows.md)
-- [Decisions and Roadmap](./stash-decisions-and-roadmap.md)
+1. Display useful Mammoth-specific geographic information.
+2. Represent Mammoth trails and lifts in a way riders understand.
+3. Convert GPS coordinates into accurate map positions.
+4. Display the rider's current position.
+5. Display arbitrary Stash coordinates.
+6. Support both iOS and Android.
+7. Provide a reasonable path toward
