@@ -8,11 +8,14 @@ See the [Mammoth mapping spike](../design/mammoth-mapping-spike.md) for the arch
 
 Use Node 24 and npm. For iOS, install Xcode and CocoaPods. For Android, install Android Studio and configure the Android SDK and a device or emulator.
 
+From the repository root, enter `mobile/` before running Expo. That directory contains the app's `package.json` and `app.json`.
+
 ```sh
+cd mobile
 npm ci
-npm run ios
+npx expo run:ios
 # Or on an Android target
-npm run android
+npx expo run:android
 ```
 
 MapLibre requires a native development build. Once the build is installed, run `npm start` and reopen Stash for JavaScript and map changes. Rebuild after changing native dependencies or app configuration.
@@ -20,6 +23,26 @@ MapLibre requires a native development build. Once the build is installed, run `
 ```sh
 npm run lint
 npm run typecheck
+```
+
+### Android SDK setup on macOS
+
+If `npx expo run:android` reports that it cannot find the Android SDK or `adb`, install [Android Studio](https://developer.android.com/studio) and finish its setup wizard. In **SDK Manager**, install the SDK platform required by the project, **Android SDK Build-Tools**, and **Android SDK Platform-Tools**. For an emulator, install **Android Emulator**, then create and start a virtual device from **Device Manager**. See the [Expo Android setup guide](https://docs.expo.dev/workflow/android-studio-emulator/#macos).
+
+Add these lines to your `~/.zshrc`. If SDK Manager shows a different **Android SDK Location**, use that path for `ANDROID_HOME`.
+
+```sh
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+```
+
+Open a new terminal or run `source ~/.zshrc`. Run `adb devices` and check that an emulator or connected phone appears with status `device`. Then run `npx expo run:android` from `mobile/`.
+
+If Gradle reports `Unable to locate a Java Runtime`, set `JAVA_HOME` to a JDK supported by the project's Gradle wrapper. For a standard Android Studio installation on macOS, you can use the bundled JetBrains Runtime if its version is compatible. Add these lines to `~/.zshrc`, reload it, and check `java -version` before retrying. [Android build JDKs](https://developer.android.com/build/jdks) · [Gradle Java compatibility](https://docs.gradle.org/current/userguide/compatibility.html#java_runtime)
+
+```sh
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+export PATH="$JAVA_HOME/bin:$PATH"
 ```
 
 ## Mammoth map data

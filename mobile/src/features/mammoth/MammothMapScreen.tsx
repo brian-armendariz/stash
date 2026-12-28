@@ -45,6 +45,9 @@ export default function MammothMapScreen() {
     'Tap a trail or lift for its name.',
   );
   const camera = useRef<CameraRef>(null);
+  const permissionRequest = useRef<Promise<Location.LocationPermissionResponse> | null>(
+    null,
+  );
   const [fix, setFix] = useState<Location.LocationObject | null>(null);
   const [status, setStatus] = useState('Requesting foreground location…');
   const [active, setActive] = useState(AppState.currentState === 'active');
@@ -63,10 +66,26 @@ export default function MammothMapScreen() {
     let sub: Location.LocationSubscription | undefined;
 
     (async () => {
-      const permission = await Location.requestForegroundPermissionsAsync();
+      // The system prompt can interrupt the app's foreground state.
+      await permissionRequest.current?.catch(() => undefined);
       if (disposed) return;
 
+      let permission = await Location.getForegroundPermissionsAsync();
+      if (disposed) return;
+
+      if (
+        permission.status === Location.PermissionStatus.UNDETERMINED &&
+        permission.canAskAgain &&
+        !permissionRequest.current
+      ) {
+        const request = Location.requestForegroundPermissionsAsync();
+        permissionRequest.current = request;
+        permission = await request;
+        if (disposed) return;
+      }
+
       if (!permission.granted) {
+        setFix(null);
         setStatus(
           'Location permission denied. Enable it in Settings, then return.',
         );
