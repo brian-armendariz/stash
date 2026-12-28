@@ -11,7 +11,9 @@
 
 ## What I Own
 
-Review the implementation against the ticket and working spec. Report lint, typecheck, and platform or device results, along with checks that still need runtime verification.
+- Independently review the implementation against the ticket and working spec. Report lint, typecheck, and platform or device results, along with checks that still need runtime verification.
+- Verify that users can complete the affected workflows without developer help. Check accessibility and relevant permission, connectivity, and persistence behavior on the target platforms.
+- Smoke-test the iOS and Android release candidate against the release criteria, including installation, launch, and core workflows. Record the build and devices tested, and share beta usability findings with Product.
 
 ## How I Work
 

@@ -8,6 +8,8 @@ The canonical repository is [brian-armendariz/stash](https://github.com/brian-ar
 
 Mammoth Mountain is the sole MVP resort. Use [the backlog](design/mvp-backlog.md) for sequencing and [the product overview](design/stash-product-overview.md) for product decisions. Keep follow-up work linked to the issue that surfaced it.
 
+Use the Squad coordinator for every GitHub issue, including small issues, spikes, and status check-ins. In Codex, spawn the `squad` custom agent and pass the issue number and requested scope. For status check-ins, have the coordinator report the current phase, evidence, and next action.
+
 Use [the issue tracking index](github-issues/README.md) to find or resume the current issue. Keep one progress file per GitHub issue at `github-issues/issue-<number>.md`, using the GitHub issue number. Record the milestone in the file when one is assigned. The GitHub ticket defines the agreed scope, and its progress file records the working spec, decisions, verification evidence, and next action.
 
 1. **Define.** Open the referenced ticket and read its acceptance criteria. Check the current branch and working tree. Find or create the issue's progress file from the template in the index, and link it as the current issue. Record the desired outcome, scope, dependencies, and any decisions needed. If an issue is already marked current, use the user's request to decide whether to resume it or switch to another ticket.
@@ -18,7 +20,9 @@ Use [the issue tracking index](github-issues/README.md) to find or resume the cu
 
 Update the issue's progress file when the phase changes, a decision or blocker affects the next step, or a session ends with work pending. Keep the latest summary and next action current, and append a dated checkpoint for significant changes. On resume, verify the recorded state against the ticket and working tree before continuing.
 
-When asked to use Squad on an issue, follow the same lifecycle. The coordinator updates the issue file in `github-issues/` and uses `.squad/` for team decisions and lessons that apply across issues.
+The coordinator routes scope and specification to Product and runs QA's independent review of edge cases and verification gaps in parallel. The coordinator records the spec, assigns implementation to Mobile, Backend, or Full Stack according to [Squad routing](.squad/routing.md) when the requested phase allows it, and routes acceptance verification to QA. On resume, the coordinator checks existing evidence and dispatches the work still needed for the requested phase. The coordinator owns the issue file in `github-issues/` and uses `.squad/` for team decisions and lessons that apply across issues.
+
+During specification, follow Squad routing to bring meaningful technical design decisions to Architect before implementation. Record the design decision and its rationale in the issue file. Favor reuse and the simplest design that meets the current acceptance criteria. Defer speculative abstractions and optimizations until a requirement, measurement, or known platform constraint justifies them.
 
 ## Expo has changed — do not trust your training data
 

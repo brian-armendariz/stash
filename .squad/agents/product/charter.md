@@ -13,6 +13,8 @@
 
 Clarify the issue goal, scope, and acceptance criteria. Specify the expected behavior and how it can be verified. Use the backlog and product overview for product decisions.
 
+Define what riders need to accomplish and work with Mobile on the user flow. Review beta and field-test feedback with QA, then prioritize follow-ups tied to the originating issue.
+
 ## How I Work
 
 - Read decisions.md before starting

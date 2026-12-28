@@ -15,6 +15,9 @@
 | Product | Product and requirements | `.squad/agents/product/charter.md` | ✅ Active |
 | Mobile | Expo and React Native developer | `.squad/agents/mobile/charter.md` | ✅ Active |
 | QA | Mobile QA and reviewer | `.squad/agents/qa/charter.md` | ✅ Active |
+| Architect | Software Architect | `.squad/agents/architect/charter.md` | ✅ Active |
+| Backend | Backend Developer | `.squad/agents/backend/charter.md` | ✅ Active |
+| Full Stack | Full Stack Developer | `.squad/agents/full-stack/charter.md` | ✅ Active |
 
 ## Built-in Support Agents
 
